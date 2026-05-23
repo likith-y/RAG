@@ -1,8 +1,14 @@
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
-![RAG](https://img.shields.io/badge/AI-RAG-orange)
-![FAISS](https://img.shields.io/badge/VectorDB-FAISS-red)
-# 📄 Enterprise PDF RAG Chatbot
+![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?style=for-the-badge)
+![RAG](https://img.shields.io/badge/AI-RAG-orange?style=for-the-badge)
+![FAISS](https://img.shields.io/badge/VectorDB-FAISS-red?style=for-the-badge)
+
+![GitHub stars](https://img.shields.io/github/stars/likith-y/RAG?style=for-the-badge)
+![GitHub forks](https://img.shields.io/github/forks/likith-y/RAG?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/likith-y/RAG?style=for-the-badge)
+![Repo Size](https://img.shields.io/github/repo-size/likith-y/RAG?style=for-the-badge)
+
+# 📄 RAG-Based PDF Question Answering System
 
 An AI-powered **RAG-Based PDF Question Answering System** built using **FastAPI, Streamlit, LangChain, FAISS, HuggingFace Embeddings, Groq LLM, and SQLite**.
 
@@ -59,7 +65,7 @@ project/
 ## 1️⃣ Clone Repository
 
 ```bash
-git clone https://github.com/your-username/pdf-rag-chatbot.git
+git clone https://github.com/likith-y/RAG.git
 cd pdf-rag-chatbot
 ```
 
