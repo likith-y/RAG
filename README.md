@@ -1,13 +1,23 @@
-![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?style=for-the-badge)
-![RAG](https://img.shields.io/badge/AI-RAG-orange?style=for-the-badge)
-![FAISS](https://img.shields.io/badge/VectorDB-FAISS-red?style=for-the-badge)
+# 📄 RAG-Based PDF Question Answering System
 
-![GitHub stars](https://img.shields.io/github/stars/likith-y/RAG?style=for-the-badge)
-![GitHub forks](https://img.shields.io/github/forks/likith-y/RAG?style=for-the-badge)
-![GitHub last commit](https://img.shields.io/github/last-commit/likith-y/RAG?style=for-the-badge)
-![Repo Size](https://img.shields.io/github/repo-size/likith-y/RAG?style=for-the-badge)
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3.11-blue?logo=python">
+<img src="https://img.shields.io/badge/FastAPI-Backend-green?logo=fastapi">
+<img src="https://img.shields.io/badge/Streamlit-Frontend-red?logo=streamlit">
+<img src="https://img.shields.io/badge/LangChain-RAG-blueviolet">
+<img src="https://img.shields.io/badge/FAISS-VectorDB-orange">
+<img src="https://img.shields.io/badge/Groq-LLM-black">
+<img src="https://img.shields.io/badge/Status-Completed-brightgreen">
+<img src="https://img.shields.io/badge/License-MIT-green">
+</p>
 
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?size=22&duration=3000&color=36BCF7&center=true&vCenter=true&width=700&lines=AI-Powered+PDF+Question+Answering;Retrieval-Augmented+Generation+(RAG);FastAPI+%2B+Streamlit+Architecture;FAISS+Vector+Search+%2B+LLM;Hallucination-Protected+Responses" />
+</p>
+
+---
+
+An AI-powered **RAG-Based PDF Question Answering System** built using **FastAPI, Streamlit, LangChain, FAISS, HuggingFace Embeddings, Groq LLM, and SQLite**.
 # 📄 RAG-Based PDF Question Answering System
 
 An AI-powered **RAG-Based PDF Question Answering System** built using **FastAPI, Streamlit, LangChain, FAISS, HuggingFace Embeddings, Groq LLM, and SQLite**.
