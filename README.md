@@ -1,0 +1,303 @@
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![RAG](https://img.shields.io/badge/AI-RAG-orange)
+![FAISS](https://img.shields.io/badge/VectorDB-FAISS-red)
+# 📄 Enterprise PDF RAG Chatbot
+
+An AI-powered **RAG-Based PDF Question Answering System** built using **FastAPI, Streamlit, LangChain, FAISS, HuggingFace Embeddings, Groq LLM, and SQLite**.
+
+This application allows users to upload PDF documents and ask natural language questions based strictly on the uploaded content using **Retrieval-Augmented Generation (RAG)**.
+
+---
+
+# 🚀 Features
+
+- PDF Upload & Processing
+- Retrieval-Augmented Generation (RAG)
+- Intelligent Question Answering
+- Hallucination Prevention
+- Duplicate Question Detection
+- Chat History Memory
+- FastAPI Backend
+- Streamlit Frontend
+
+---
+
+# 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core Programming |
+| FastAPI | Backend API |
+| Streamlit | Frontend UI |
+| LangChain | RAG Pipeline |
+| FAISS | Vector Database |
+| HuggingFace | Embeddings |
+| Groq API | LLM Inference |
+| SQLite | Chat History |
+
+---
+
+# 📂 Project Structure
+
+```text
+project/
+│
+├── app.py
+├── streamlit_app.py
+├── chat_memory.py
+├── requirements.txt
+├── faiss_index/
+├── chat_history.db
+└── README.md
+```
+
+---
+
+# ⚙️ Installation Guide
+
+## 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/your-username/pdf-rag-chatbot.git
+cd pdf-rag-chatbot
+```
+
+---
+
+## 2️⃣ Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux/Mac
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 🔑 Environment Variables( API KEY)
+
+Create a API key and past in code line 19:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+---
+
+# ▶️ Running the Application
+
+## Start FastAPI Server
+Terminal 1 - Backend:
+```bash
+python -m uvicorn app:api --reload
+```
+
+FastAPI URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## Run Streamlit Frontend
+Terminal 2 - frontend:
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+Streamlit URL:
+
+```text
+http://localhost:8501 
+```
+
+---
+
+# 📤 API Endpoints
+
+## Upload PDF
+
+```http
+POST /upload
+```
+
+Uploads and processes PDF documents.
+
+---
+
+## Ask Questions
+
+```http
+POST /query
+```
+
+### Request Body
+
+```json
+{
+    "question": "What is Neural Network?"
+}
+```
+
+### Response
+
+```json
+{
+    "question": "What is Neural Network?",
+    "answer": " Neural Network is...",
+    "retrieval_time_sec": 0.42,
+    "llm_response_time_sec": 1.12
+}
+```
+### 📸 Screenshots
+## Uploaded PDF Interface
+
+![Uploaded UI](uploaded.png)
+
+---
+## Question Answering Interface
+
+![Query1](query1.png)
+
+---
+## Hallucination Protection Interface
+
+![Hallucination Protection](Hallucination.png)
+
+---
+## Swagger API Documentation
+
+![Swagger API](swagger.png)
+
+---
+# 🔍 RAG Pipeline Workflow
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                      PDF UPLOAD FLOW                         │
+├─────────────────────────────────────────────────────────────┤
+│  User Uploads PDF                                            │
+│         ↓                                                    │
+│  PyPDFLoader Extracts Text                                   │
+│         ↓                                                    │
+│  RecursiveCharacterTextSplitter Creates Chunks (700 chars)  │
+│         ↓                                                    │
+│  HuggingFace Embeddings Generate Vectors                     │
+│         ↓                                                    │
+│  FAISS Stores Vectors Locally                                │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│                      QUERY FLOW                              │
+├─────────────────────────────────────────────────────────────┤
+│  User Asks Question                                          │
+│         ↓                                                    │
+│  Question Normalized (lowercase, stripped)                   │
+│         ↓                                                    │
+│  Duplicate Detection (checks last question)                  │
+│         ↓                                                    │
+│  Similarity Search in FAISS (k=3 or k=6 for summaries)      │
+│         ↓                                                    │
+│  Dynamic Score Filtering (best_score + 0.6 threshold)       │
+│         ↓                                                    │
+│  Context Built from Relevant Chunks                          │
+│         ↓                                                    │
+│  Chat History Added (last 5 Q&A pairs)                       │
+│         ↓                                                    │
+│  Groq LLM Generates Answer (strictly from context)           │
+│         ↓                                                    │
+│  Response Validated & Saved to SQLite                        │
+│         ↓                                                    │
+│  Final Response Displayed in Streamlit                       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+# 💾 Database
+
+```sql
+CREATE TABLE chats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    question TEXT,
+    answer TEXT
+)
+```
+
+---
+
+# 🛡️ Hallucination Protection
+
+- Restricts answers strictly to PDF context
+- Prevents unsupported AI-generated information
+- Returns:
+  `Information not found in PDF.`
+  when no relevant context exists
+
+---
+
+# ⚡ Performance Optimizations
+
+- FAISS vector indexing
+- Fast embedding model
+- Dynamic chunk filtering
+- Duplicate question prevention
+- Context optimization
+
+---
+
+# 🔥 Future Improvements
+
+- Multi-PDF support
+- OCR support
+- Persistent vector database
+- Docker deployment
+- User authentication
+
+
+
+# 🧪 Testing
+
+Swagger Documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# 👨‍💻 Author
+
+Yerramsetty Likith
+
+Computer Science & Mathematics Student
+
+Focused on:
+- Artificial Intelligence
+- Machine Learning
+- NLP
+- FastAPI Applications
+- RAG Systems
+
+
+# ⭐ Conclusion
+
+The Enterprise PDF RAG Chatbot demonstrates how Retrieval-Augmented Generation can be combined with vector databases and LLMs to create intelligent document-based AI systems.
