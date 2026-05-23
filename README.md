@@ -302,10 +302,19 @@ http://127.0.0.1:8000/docs
 
 # 👨‍💻 Author
 
-Yerramsetty Likith
+**Yerramsetty Likith**  
 
-Computer Science & Mathematics Student
+Computer Science Engineering (AI & ML) Student  
 
+<h2 align="center">📬 Contact</h2>
+
+<p align="center">
+<a href="mailto:likithyerramsetty@gmail.com">
+<img src="https://img.shields.io/badge/Email-likithyerramsetty%40gmail.com-red?style=for-the-badge&logo=gmail">
+</a>
+</p>
+
+##
 Focused on:
 - Artificial Intelligence
 - Machine Learning
@@ -316,4 +325,8 @@ Focused on:
 
 # ⭐ Conclusion
 
-The Enterprise PDF RAG Chatbot demonstrates how Retrieval-Augmented Generation can be combined with vector databases and LLMs to create intelligent document-based AI systems.
+The PDF RAG Chatbot demonstrates how Retrieval-Augmented Generation (RAG) can be combined with vector databases and Large Language Models (LLMs) to create intelligent document-based AI systems.  
+
+The project incorporates advanced features such as semantic search, hallucination prevention, duplicate question detection, dynamic context retrieval, and chat history memory to improve answer accuracy and conversational continuity.  
+
+By integrating FastAPI, Streamlit, FAISS, HuggingFace Embeddings, and Groq LLM, the system delivers an efficient, scalable, and context-aware PDF Question Answering solution.
